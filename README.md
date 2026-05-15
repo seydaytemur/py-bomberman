@@ -1,45 +1,45 @@
 # Multiplayer Bomberman
 
-Python, Pygame ve Socket kullanılarak geliştirilmiş, TCP/IP tabanlı ve yerel ağ üzerinden oynanabilen basit bir çok oyunculu (multiplayer) Bomberman/Labirent oyunudur.
+A simple multiplayer Bomberman/Maze clone developed using Python, Pygame, and Sockets. It operates on a TCP/IP architecture and is playable over a local area network (LAN).
 
-## Özellikler
-- **İstemci-Sunucu (Client-Server) Mimarisi**: Bir sunucu oyun durumunu ve çarpışmaları yönetir, istemciler ise oyuncu hareketlerini gönderip ekranı çizer.
-- **Daemon Threads**: Ağ iletişimi, oyun arayüzünü (Pygame) dondurmamak için arka planda çalışan ayrı thread'ler ile asenkron olarak sağlanır.
-- **Eşzamanlı (Real-time) Oynanış**: Birden fazla oyuncu aynı haritada birbiriyle anlık olarak kapışabilir.
-- **Çarpışma Kontrolü (Collision Detection)**: 0'lar (yol) ve 1'lerden (duvar) oluşan matris tabanlı bir harita üzerinde katı duvarların içinden geçilmesi engellenir.
+## Features
+- **Client-Server Architecture**: A central server handles the game state and collision logic, while clients are responsible for rendering graphics and sending player inputs.
+- **Daemon Threads**: Network communication is handled asynchronously via separate background threads to prevent freezing the Pygame user interface.
+- **Real-time Gameplay**: Multiple players can connect and battle each other simultaneously on the same map.
+- **Collision Detection**: Players are prevented from walking through solid walls on a matrix-based map composed of 0s (paths) and 1s (walls).
 
-## Kurulum ve Çalıştırma
+## Installation and Execution
 
-### Gereksinimler
+### Requirements
 - Python 3.x
-- `pygame` kütüphanesi
+- `pygame` library
 
-Bağımlılıkları kurmak için terminalinizde şu komutu çalıştırın:
+Run the following command in your terminal to install the required dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-### 1. Sunucuyu Başlatma
-Oyunu oynamak için **öncelikle** oyun dünyasını yönetecek olan sunucuyu başlatmanız gerekir:
+### 1. Starting the Server
+To play the game, you must **first** start the server that will manage the game world:
 ```bash
 python server.py
 ```
-*(Sunucu siz kapatana kadar arka planda çalışıp dinlemeye devam edecektir. Pencere açılmaz, sadece terminalde log yazar.)*
+*(The server will continue listening in the background until you close it. No window will appear; it only prints logs to the terminal.)*
 
-### 2. İstemcileri (Oyuncuları) Başlatma
-Sunucu başarıyla çalıştıktan sonra, **yeni bir terminal penceresi açarak** birinci oyuncuyu oyuna dahil edebilirsiniz:
+### 2. Starting the Clients (Players)
+Once the server is running successfully, you can join the game as the first player by **opening a new terminal window**:
 ```bash
 python client.py
 ```
 
-Eğer bir arkadaşınızla (veya tek başınıza test etmek için) **ikinci bir oyuncu** açmak isterseniz, tamamen yeni bir terminal penceresi daha açıp aynı şekilde `python client.py` komutunu çalıştırmanız yeterlidir. Karşınıza ikinci bir oyun penceresi çıkacak ve karakteriniz farklı bir renkte farklı bir köşede doğacaktır.
+If you want to play with a friend (or just test the multiplayer mechanics yourself), simply open **another completely new terminal window** and run the `python client.py` command again. A second game window will appear, and your new character will spawn in a different color at a different corner.
 
-## Nasıl Oynanır?
-- **Hareket Etmek İçin**: Klavye Yön Tuşları (Ok Tuşları) `↑ ↓ ← →`
-- **Bomba Bırakmak İçin**: `BOŞLUK (Space)` tuşu
+## How to Play
+- **Movement**: Keyboard Arrow Keys `↑ ↓ ← →`
+- **Drop Bomb**: `SPACE` Bar
 
-**Oyun Mantığı**: 
-- Hedefiniz rakibinizi köşeye sıkıştırıp, patlayacak olan bombanın menzili (artı şeklinde) içerisine hapsetmektir. 
-- Bir bomba bıraktığınızda siyah ve kırmızı renklerde belirir ve tam **3 saniye** sonra patlar.
-- Patlama alevi turuncu renkli bir artı işareti şeklinde ekranda belirir.
-- Eğer patlama alevi sizin üzerinize gelirse (kendi bombanız dahil), ölürsünüz ve ekranda **OLDUN!** yazısı belirir. Kendi bıraktığınız bombadan da hızla uzaklaşmayı unutmayın!
+**Game Logic**: 
+- Your goal is to corner your opponent and trap them within the blast radius of your bomb (which explodes in a cross shape). 
+- When you drop a bomb, it appears in black and red and explodes exactly **3 seconds** later.
+- The explosion flames will appear on the screen as an orange cross.
+- If the explosion touches your character (even if it's your own bomb), you die and **ÖLDÜN! (YOU DIED!)** will appear on the screen. Don't forget to run away quickly from your own bombs!
